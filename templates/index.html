@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Assistant - Learn the Democratic Process</title>
+    <!-- Caching headers usually set by server, but adding meta for good measure -->
+    <meta http-equiv="Cache-Control" content="public, max-age=3600">
+    
+    <!-- CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="light-mode">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary p-3" aria-label="Main Navigation">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold" href="#">
+                    <i class="fas fa-vote-yea me-2" aria-hidden="true"></i> Election Assistant
+                </a>
+                
+                <div class="d-flex align-items-center gap-3">
+                    <select id="countrySelector" class="form-select form-select-sm" aria-label="Select Country">
+                        <option value="India" selected>India</option>
+                        <option value="USA">USA</option>
+                        <option value="UK">UK</option>
+                    </select>
+
+                    <button id="langToggle" class="btn btn-outline-light btn-sm" aria-label="Toggle Language (English/Hindi)">
+                        EN / HI
+                    </button>
+
+                    <button id="darkModeToggle" class="btn btn-outline-light btn-sm" aria-label="Toggle Dark Mode">
+                        <i class="fas fa-moon" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" class="container mt-4">
+        <!-- Progress Tracker -->
+        <section aria-labelledby="progress-heading" class="mb-5">
+            <h2 id="progress-heading" class="h5 mb-3">Your Learning Journey</h2>
+            <div class="progress" style="height: 25px;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-success" role="progressbar" style="width: 0%;">0%</div>
+            </div>
+        </section>
+
+        <!-- Timeline Steps -->
+        <section aria-labelledby="timeline-heading" class="mb-5">
+            <h2 id="timeline-heading" class="mb-4 text-center">The Election Timeline</h2>
+            <div class="timeline-container d-flex flex-wrap justify-content-center gap-3">
+                <article class="timeline-step card p-3 shadow-sm" data-step="1">
+                    <h3 class="h6"><i class="fas fa-bullhorn text-primary" aria-hidden="true"></i> Announcement</h3>
+                    <p class="small text-muted mb-0">Election Commission declares dates.</p>
+                </article>
+                <article class="timeline-step card p-3 shadow-sm" data-step="2">
+                    <h3 class="h6"><i class="fas fa-file-signature text-primary" aria-hidden="true"></i> Nomination</h3>
+                    <p class="small text-muted mb-0">Candidates file their papers.</p>
+                </article>
+                <article class="timeline-step card p-3 shadow-sm" data-step="3">
+                    <h3 class="h6"><i class="fas fa-users text-primary" aria-hidden="true"></i> Campaigning</h3>
+                    <p class="small text-muted mb-0">Parties share their manifestos.</p>
+                </article>
+                <article class="timeline-step card p-3 shadow-sm" data-step="4">
+                    <h3 class="h6"><i class="fas fa-person-booth text-primary" aria-hidden="true"></i> Voting Day</h3>
+                    <p class="small text-muted mb-0">Citizens cast votes via EVM.</p>
+                </article>
+                <article class="timeline-step card p-3 shadow-sm" data-step="5">
+                    <h3 class="h6"><i class="fas fa-calculator text-primary" aria-hidden="true"></i> Counting</h3>
+                    <p class="small text-muted mb-0">Votes are securely counted.</p>
+                </article>
+                <article class="timeline-step card p-3 shadow-sm" data-step="6">
+                    <h3 class="h6"><i class="fas fa-trophy text-primary" aria-hidden="true"></i> Results</h3>
+                    <p class="small text-muted mb-0">Winners form the government.</p>
+                </article>
+            </div>
+        </section>
+
+        <div class="row">
+            <div class="col-md-8">
+                <!-- Quiz Area -->
+                <section aria-labelledby="quiz-heading" class="card shadow mb-4">
+                    <div class="card-header bg-warning text-dark">
+                        <h2 id="quiz-heading" class="h5 mb-0"><i class="fas fa-question-circle" aria-hidden="true"></i> Knowledge Quiz</h2>
+                    </div>
+                    <div class="card-body" id="quizContainer" tabindex="0" role="region" aria-live="polite">
+                        <p>Complete the timeline steps to unlock quiz questions!</p>
+                        <button id="startQuizBtn" class="btn btn-primary w-100" aria-label="Start Quiz">Start Quiz</button>
+                    </div>
+                    <div id="confettiContainer" class="d-none text-center p-3">
+                        <h3 class="text-success">🎉 100% Score! Congratulations! 🎉</h3>
+                    </div>
+                </section>
+            </div>
+            
+            <div class="col-md-4">
+                <!-- Glossary -->
+                <section aria-labelledby="glossary-heading" class="card shadow mb-4">
+                    <div class="card-header bg-info text-dark">
+                        <h2 id="glossary-heading" class="h5 mb-0"><i class="fas fa-book" aria-hidden="true"></i> Glossary</h2>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush" id="glossaryList">
+                            <li class="list-group-item"><strong>EVM:</strong> Electronic Voting Machine</li>
+                            <li class="list-group-item"><strong>Constituency:</strong> An electoral district</li>
+                            <li class="list-group-item"><strong>Manifesto:</strong> A public declaration of policies</li>
+                            <li class="list-group-item"><strong>Ballot:</strong> The voting process</li>
+                        </ul>
+                    </div>
+                </section>
+                
+                <!-- Leaderboard -->
+                <section aria-labelledby="leaderboard-heading" class="card shadow">
+                    <div class="card-header bg-danger text-white">
+                        <h2 id="leaderboard-heading" class="h5 mb-0"><i class="fas fa-medal" aria-hidden="true"></i> Top Scores</h2>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush" id="leaderboardList">
+                            <li class="list-group-item text-muted">Loading scores...</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Chatbot Widget -->
+    <section class="chatbot-widget" aria-label="Gemini AI Chatbot">
+        <div class="chatbot-header" id="chatbotToggle" tabindex="0" role="button" aria-expanded="false" aria-controls="chatbotBody">
+            <i class="fas fa-robot me-2" aria-hidden="true"></i> Ask Gemini
+            <i class="fas fa-chevron-up ms-auto" aria-hidden="true"></i>
+        </div>
+        <div class="chatbot-body d-none" id="chatbotBody">
+            <div class="chat-messages p-3" id="chatMessages" role="log" aria-live="polite">
+                <div class="bot-msg mb-2">Hi! Ask me anything about the election process.</div>
+            </div>
+            <div class="chat-input p-2 border-top">
+                <div class="input-group">
+                    <input type="text" id="chatInput" class="form-control" placeholder="Type a question..." aria-label="Chat input field">
+                    <button id="sendChatBtn" class="btn btn-primary" aria-label="Send message">
+                        <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div id="chatSpinner" class="d-none text-center mt-2">
+                    <div class="spinner-border spinner-border-sm text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-center py-4 text-muted">
+            <p>&copy; 2026 Election Assistant. Built for Solution Challenge.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <!-- Custom JS -->
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
